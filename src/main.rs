@@ -16,6 +16,7 @@ fn main()
         let nomer_int = nomer.trim().parse::<i32>().expect("Please type a number!");
         match nomer_int {
             1=> {
+                
                 func::add_note(&mut zametki);
                 func::clear_console();
                 }
