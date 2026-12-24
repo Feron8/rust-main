@@ -18,13 +18,13 @@ fn main()
         match nomer_int {
             1=> {
                 func::add_note(&mut zametki);
-                func::clear_console();
                 func::save_notes(&zagolovok);
+                func::clear_console();
                 }
             2=> {
                 func::delete_note(&mut zametki,  &mut xernia);
-                func::clear_console();
                 func::save_notes(&zagolovok);
+                func::clear_console();
                 }
             3=> {
                 func::clear_console();
@@ -37,6 +37,7 @@ fn main()
             }
             4=> {
                 func::hashmap_zametki(&mut zagolovok, &mut zametki, &mut xernia);
+                func::save_notes(&zagolovok);
                 func::clear_console();
             }
             5=> {
