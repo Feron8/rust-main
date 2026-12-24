@@ -4,22 +4,20 @@ use std::fs;
 
 const FILE_PATH: &str = "notes.txt";
 
-pub fn save_notes(zagolovok: &HashMap<String, String>) {
-    let mut file = fs::File::create(FILE_PATH).expect("Failed to write to file");
-    for (key, value) in zagolovok.iter() {
-        writeln!(file, "{}|{}", key, value).expect("Failed to write to file");
+pub fn save_notes(zametki: &[String]) {
+    let mut file = fs::File::create(FILE_PATH).expect("Failed to create file");
+    for note in zametki {
+        writeln!(file, "{}", note).expect("Failed to write to file");
     }
 }
 
-pub fn load_notes(zagolovok: &mut HashMap<String, String>, zametki: &mut Vec<String>) {
+pub fn load_notes(zametki: &mut Vec<String>) {
     let Ok(content) = fs::read_to_string(FILE_PATH) else {
         return;
     };
-
     for line in content.lines() {
-        if let Some((head, note)) = line.split_once('|') {
-            zametki.push(format!("{}: {}", head, note));
-            zagolovok.insert(head.to_string(), note.to_string());
+        if !line.is_empty() {
+            zametki.push(line.to_string());
         }
     }
 }

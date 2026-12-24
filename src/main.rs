@@ -6,8 +6,10 @@ fn main()
 {
     let mut zagolovok: HashMap<String, String> = HashMap::new();
     let mut zametki: Vec<String> = Vec::new();
-    func::load_notes(&mut zagolovok, &mut zametki);
-    zametki.push(String::from("Hello, world!"));
+    func::load_notes(&mut zametki);
+    if zametki.is_empty() {
+        zametki.push(String::from("Hello, world!"));
+    }
     loop
     {
         println!("\n Zametki Menu: \n 1. Add a note \n 2. Delete note \n 3. View notes \n 4. Add a Heading with a Note \n 5. Exit\n");
@@ -18,12 +20,12 @@ fn main()
         match nomer_int {
             1=> {
                 func::add_note(&mut zametki);
-                func::save_notes(&zagolovok);
+                func::save_notes(&zametki);
                 func::clear_console();
                 }
             2=> {
                 func::delete_note(&mut zametki,  &mut xernia);
-                func::save_notes(&zagolovok);
+                func::save_notes(&zametki);
                 func::clear_console();
                 }
             3=> {
@@ -37,7 +39,7 @@ fn main()
             }
             4=> {
                 func::hashmap_zametki(&mut zagolovok, &mut zametki, &mut xernia);
-                func::save_notes(&zagolovok);
+                func::save_notes(&zametki);
                 func::clear_console();
             }
             5=> {
