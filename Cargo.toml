@@ -1,0 +1,13 @@
+[package]
+name = "main"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clearscreen = "4"
+
+[profile.release]
+opt-level = "z"     # оптимізація саме під мінімальний розмір
+lto = true          # лінк-тайм оптимізація між модулями та залежностями
+codegen-units = 1   # краща оптимізація за рахунок довшої збірки
+strip = true        # вирізає символи налагодження з готового .exe
