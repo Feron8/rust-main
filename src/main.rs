@@ -6,6 +6,7 @@ fn main()
 {
     let mut zagolovok: HashMap<String, String> = HashMap::new();
     let mut zametki: Vec<String> = Vec::new();
+    func::load_notes(&mut zagolovok, &mut zametki);
     zametki.push(String::from("Hello, world!"));
     loop
     {
@@ -16,13 +17,14 @@ fn main()
         let nomer_int = nomer.trim().parse::<i32>().expect("Please type a number!");
         match nomer_int {
             1=> {
-                
                 func::add_note(&mut zametki);
                 func::clear_console();
+                func::save_notes(&zagolovok);
                 }
             2=> {
                 func::delete_note(&mut zametki,  &mut xernia);
                 func::clear_console();
+                func::save_notes(&zagolovok);
                 }
             3=> {
                 func::clear_console();
